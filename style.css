@@ -1,0 +1,247 @@
+/* Reset dasar */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('latarbelakang.jpeg');
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: 20px;
+    color: #111;
+}
+.tengahteks {
+    text-align: center;
+}
+.tengahitem {
+    justify-content: center;
+}
+
+/* Container sederhana */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Header (kotak hijau seperti awal) */
+header {
+    background: #10ffaf;
+    padding: 10px 0;
+}
+
+header .brand {
+    font-weight: bold;
+    color: black;
+    font-size: 20px;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+}
+
+header nav a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main layout */
+main {
+    flex: 1;
+    padding: 40px 20px;
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.gambar img {
+    width: 350px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.deskripsi {
+    max-width: 480px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.deskripsi h2 {
+    margin-top: 0;
+}
+
+.tombol {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #10ffaf;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.25s;
+}
+
+.tombol:hover {
+    background: #0ad98d;
+}
+
+.about .wrap-about {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 10px 0;
+}
+
+.bagiangrid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-gap: 12px;
+    justify-content: center;
+    grid-template-rows: 200px 200px 200px;
+    grid-template-columns: 200px 200px 200px;
+    grid-template-areas:
+        'deshewan gammakan gamhobi'
+        'gamhewan desmakan gamhobi'
+        'gamhewan gammakan2 deshobi'; 
+}
+
+/* Item grid */
+.grid {
+    border-radius: 20px;
+    padding: 12px;
+    color: #0b2a1f;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* setiap area diberi style */
+.grid-item-1 {
+    grid-area: deshewan;
+    background-color: #63ebb9;
+}
+
+.grid-item-2 {
+    grid-area: gammakan;
+    background-image: url('kelapa.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.grid-item-3 {
+    grid-area: gamhobi;
+    background-image: url('mancing.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.grid-item-4 {
+    grid-area: desmakan;
+    background-color: #d0ff4f;
+}
+
+.grid-item-5 {
+    grid-area: deshobi;
+    background-color: #ff7f9a;
+}
+
+.grid-item-6 {
+    grid-area: gammakan2;
+    background-image: url('kelapa2.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.grid-item-7 {
+    grid-area: gamhewan;
+    background-image: url('semut.avif');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Footer */
+footer {
+    background: #22ff98;
+    padding: 10px 20px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+footer .isi {
+    color: black;
+    text-decoration: none;
+}
+
+
+@media (max-width: 650px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .deskripsi {
+        text-align: center;
+    }
+
+    .bagiangrid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, 180px);
+        grid-template-areas:
+            'deshewan gammakan'
+            'gamhewan desmakan'
+            'gamhobi gamhobi'
+            'deshobi deshobi';
+        .grid-item-6 { display: none; }
+    }
+}
+
+@media (max-width: 400px) {
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    footer .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    body {
+        font-size: 16px;
+    }
+
+    .gambar img {
+        width: 280px;
+    }
+
+    .bagiangrid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(7, 180px);
+        grid-template-areas:
+            'deshewan'
+            'gamhewan'
+            'desmakan'
+            'gammakan'
+            'gamhobi'
+            'deshobi';
+        .grid-item-6 { display: none; }
+    }
+}
